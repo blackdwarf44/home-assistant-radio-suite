@@ -1,3 +1,0 @@
-# Optional integrations
-
-The `integrations/` examples are carried forward from the previously reviewed v1.2.1 integration artifacts because the Donjon v1.3.0 runtime archive did not include them. They are sanitized examples, not a copy of the configured household dashboard. Recheck MQTT topic, entity, and OpenHASP compatibility with v1.3.0 and the target panel before deployment. Home Assistant/MQTT end-to-end testing remains pending.
