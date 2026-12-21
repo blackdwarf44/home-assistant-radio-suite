@@ -1,0 +1,24 @@
+# Local credentials and machine-specific settings
+config/radio.conf
+config/mqtt.conf
+config/*.local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime state and generated output
+run/
+logs/
+state/
+backups/
+*.log
+*.pid
+*.sock
+*.state
+*.tar
+*.tar.gz
+*.zip
