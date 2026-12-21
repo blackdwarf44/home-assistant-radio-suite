@@ -1,0 +1,20 @@
+{"page":2,"id":10,"obj":"btn","x":10,"y":240,"w":220,"h":38,"action":"p3","text":"Radio","text_color":"#FFFFFF","bg_color":"#00B6FF","radius":8,"border_side":0,"text_font":18,"align":"center"}
+{"page":3,"id":0,"bg_color":"#10151F","bg_grad_color":"#10151F","text_color":"#FFFFFF","radius":0,"border_side":0}
+{"page":3,"id":1,"obj":"btn","x":8,"y":8,"w":34,"h":30,"action":"p1","text":"Home","text_color":"#FFFFFF","bg_color":"#263247","radius":6,"border_side":0,"text_font":12}
+{"page":3,"id":2,"obj":"label","x":48,"y":8,"w":184,"h":30,"text":"RADIO","text_color":"#FFFFFF","text_font":24,"align":"center"}
+{"page":3,"id":3,"obj":"label","x":10,"y":43,"w":220,"h":22,"text":"unknown","text_color":"#94A3B8","text_font":14,"align":"center"}
+{"page":3,"id":4,"obj":"label","x":10,"y":66,"w":220,"h":28,"text":"Radio Suite","mode":"dots","text_color":"#FFFFFF","text_font":18,"align":"center"}
+{"page":3,"id":5,"obj":"dropdown","x":10,"y":100,"w":220,"h":34,"options":"Radio 357\nAntyradio\nRadio Bielsko\nRadio Nowy Świat\nTOK FM\nRadio ŻAK\nESKA Rock","val":0,"text_font":16,"bg_color":"#263247","text_color":"#FFFFFF","radius":6,"border_side":0}
+{"page":3,"id":6,"obj":"btn","x":8,"y":142,"w":70,"h":42,"text":"Prev","text_color":"#FFFFFF","bg_color":"#263247","radius":8,"border_side":0,"text_font":16,"align":"center"}
+{"page":3,"id":7,"obj":"btn","x":85,"y":142,"w":70,"h":42,"text":"Start","text_color":"#FFFFFF","bg_color":"#263247","radius":8,"border_side":0,"text_font":16,"align":"center"}
+{"page":3,"id":8,"obj":"btn","x":162,"y":142,"w":70,"h":42,"text":"Next","text_color":"#FFFFFF","bg_color":"#263247","radius":8,"border_side":0,"text_font":16,"align":"center"}
+{"page":3,"id":9,"obj":"btn","x":8,"y":190,"w":70,"h":42,"text":"Pause","text_color":"#FFFFFF","bg_color":"#263247","radius":8,"border_side":0,"text_font":14,"align":"center"}
+{"page":3,"id":10,"obj":"btn","x":85,"y":190,"w":70,"h":42,"text":"Resume","text_color":"#FFFFFF","bg_color":"#263247","radius":8,"border_side":0,"text_font":14,"align":"center"}
+{"page":3,"id":11,"obj":"btn","x":162,"y":190,"w":70,"h":42,"text":"Stop","text_color":"#FFFFFF","bg_color":"#263247","radius":8,"border_side":0,"text_font":14,"align":"center"}
+{"page":3,"id":12,"obj":"label","x":10,"y":238,"w":120,"h":18,"text":"Volume","text_color":"#CBD5E1","text_font":14}
+{"page":3,"id":13,"obj":"label","x":170,"y":238,"w":60,"h":18,"text":"0%","text_color":"#CBD5E1","text_font":14,"align":"right"}
+{"page":3,"id":14,"obj":"slider","x":10,"y":260,"w":220,"h":22,"min":0,"max":100,"val":0,"bg_color":"#263247","radius":8}
+{"page":3,"id":15,"obj":"label","x":130,"y":291,"w":45,"h":25,"text":"Mute","text_color":"#CBD5E1","text_font":16}
+{"page":3,"id":16,"obj":"switch","x":180,"y":286,"w":50,"h":30,"val":0,"bg_color10":"#F2C500"}
+{"page":3,"id":17,"obj":"btn","x":10,"y":289,"w":40,"h":26,"text":"-","text_color":"#FFFFFF","bg_color":"#263247","radius":6,"border_side":0,"text_font":18,"align":"center"}
+{"page":3,"id":18,"obj":"btn","x":58,"y":289,"w":40,"h":26,"text":"+","text_color":"#FFFFFF","bg_color":"#263247","radius":6,"border_side":0,"text_font":18,"align":"center"}

@@ -1,0 +1,16 @@
+{
+  "name": "Radio Muted",
+  "unique_id": "radio_suite_muted_state",
+  "state_topic": "radio/state",
+  "value_template": "{{ 'ON' if value_json.muted else 'OFF' }}",
+  "payload_on": "ON",
+  "payload_off": "OFF",
+  "icon": "mdi:volume-mute",
+  "device": {
+    "identifiers": ["radio_suite"],
+    "name": "Radio Suite",
+    "manufacturer": "<YOUR_NAME_OR_VENDOR>",
+    "model": "Radio Suite"
+  }
+}
+

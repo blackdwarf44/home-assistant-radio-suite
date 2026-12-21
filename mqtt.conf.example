@@ -1,0 +1,6 @@
+# Separate MQTT Discovery configuration. Copy to config/mqtt.conf and edit locally.
+BROKER="<MQTT_BROKER_HOST>"
+PORT="1883"
+USERNAME="<MQTT_USERNAME>"
+PASSWORD="<SET_LOCALLY_DO_NOT_COMMIT>"
+TOPIC_PREFIX="radio"
