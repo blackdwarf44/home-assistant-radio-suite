@@ -1,0 +1,314 @@
+- id: openhasp_<PANEL_ID>_radio_bridge
+  alias: openHASP <PANEL_ID> - sterowanie radiem
+  description: Łączy dotykowe elementy strony 3 <PANEL_ID> z istniejącymi encjami Radio Suite w Home Assistant.
+  mode: queued
+  max: 10
+  max_exceeded: warning
+  trigger:
+    - platform: mqtt
+      topic: hasp/<PANEL_ID>/state/p3b6
+      value_template: "{{ value_json.event }}"
+      payload: up
+      id: previous
+    - platform: mqtt
+      topic: hasp/<PANEL_ID>/state/p3b7
+      value_template: "{{ value_json.event }}"
+      payload: up
+      id: start
+    - platform: mqtt
+      topic: hasp/<PANEL_ID>/state/p3b8
+      value_template: "{{ value_json.event }}"
+      payload: up
+      id: next
+    - platform: mqtt
+      topic: hasp/<PANEL_ID>/state/p3b9
+      value_template: "{{ value_json.event }}"
+      payload: up
+      id: pause
+    - platform: mqtt
+      topic: hasp/<PANEL_ID>/state/p3b10
+      value_template: "{{ value_json.event }}"
+      payload: up
+      id: resume
+    - platform: mqtt
+      topic: hasp/<PANEL_ID>/state/p3b11
+      value_template: "{{ value_json.event }}"
+      payload: up
+      id: stop
+    - platform: mqtt
+      topic: hasp/<PANEL_ID>/state/p3b17
+      value_template: "{{ value_json.event }}"
+      payload: up
+      id: vol_down
+    - platform: mqtt
+      topic: hasp/<PANEL_ID>/state/p3b18
+      value_template: "{{ value_json.event }}"
+      payload: up
+      id: vol_up
+    - platform: mqtt
+      topic: hasp/<PANEL_ID>/state/p3b5
+      value_template: "{{ value_json.event }}"
+      payload: change
+      id: station
+    - platform: mqtt
+      topic: hasp/<PANEL_ID>/state/p3b14
+      value_template: "{{ value_json.event }}"
+      payload: up
+      id: volume
+    - platform: mqtt
+      topic: hasp/<PANEL_ID>/state/p3b16
+      value_template: "{{ value_json.event }}"
+      payload: up
+      id: mute
+    - platform: mqtt
+      topic: radio/state
+      id: radio_state
+  action:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: previous
+          sequence:
+            - service: button.press
+              target:
+                entity_id: "<REPLACE_WITH_HA_ENTITY_ID_01>"
+        - conditions:
+            - condition: trigger
+              id: start
+          sequence:
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b11.bg_color
+                payload: "#263247"
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b11.text_color
+                payload: "#FFFFFF"
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b7.bg_color
+                payload: "#F2C500"
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b7.text_color
+                payload: "#1F2937"
+            - service: button.press
+              target:
+                entity_id: "<REPLACE_WITH_HA_ENTITY_ID_02>"
+        - conditions:
+            - condition: trigger
+              id: next
+          sequence:
+            - service: button.press
+              target:
+                entity_id: "<REPLACE_WITH_HA_ENTITY_ID_03>"
+        - conditions:
+            - condition: trigger
+              id: pause
+          sequence:
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b9.bg_color
+                payload: "#F2C500"
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b9.text_color
+                payload: "#1F2937"
+            - service: button.press
+              target:
+                entity_id: "<REPLACE_WITH_HA_ENTITY_ID_04>"
+        - conditions:
+            - condition: trigger
+              id: resume
+          sequence:
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b9.bg_color
+                payload: "#263247"
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b9.text_color
+                payload: "#FFFFFF"
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b11.bg_color
+                payload: "#263247"
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b7.bg_color
+                payload: "#F2C500"
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b7.text_color
+                payload: "#1F2937"
+            - service: button.press
+              target:
+                entity_id: "<REPLACE_WITH_HA_ENTITY_ID_05>"
+        - conditions:
+            - condition: trigger
+              id: stop
+          sequence:
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b7.bg_color
+                payload: "#263247"
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b7.text_color
+                payload: "#FFFFFF"
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b11.bg_color
+                payload: "#F2C500"
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b11.text_color
+                payload: "#1F2937"
+            - service: button.press
+              target:
+                entity_id: "<REPLACE_WITH_HA_ENTITY_ID_06>"
+        - conditions:
+            - condition: trigger
+              id: vol_down
+          sequence:
+            - service: button.press
+              target:
+                entity_id: "<REPLACE_WITH_HA_ENTITY_ID_07>"
+        - conditions:
+            - condition: trigger
+              id: vol_up
+          sequence:
+            - service: button.press
+              target:
+                entity_id: "<REPLACE_WITH_HA_ENTITY_ID_08>"
+        - conditions:
+            - condition: trigger
+              id: station
+          sequence:
+            - service: select.select_option
+              target:
+                entity_id: "<REPLACE_WITH_HA_ENTITY_ID_09>"
+              data:
+                option: "{{ ['Radio 357', 'Antyradio', 'Radio Bielsko', 'Radio Nowy Świat', 'TOK FM', 'Radio ŻAK', 'ESKA Rock'][trigger.payload_json.val | int(0)] }}"
+        - conditions:
+            - condition: trigger
+              id: volume
+          sequence:
+            - service: number.set_value
+              target:
+                entity_id: "<REPLACE_WITH_HA_ENTITY_ID_10>"
+              data:
+                value: "{{ trigger.payload_json.val | int }}"
+        - conditions:
+            - condition: trigger
+              id: mute
+          sequence:
+            - choose:
+                - conditions:
+                    - condition: template
+                      value_template: "{{ trigger.payload_json.val | int == 1 }}"
+                  sequence:
+                    - service: switch.turn_on
+                      target:
+                        entity_id: "<REPLACE_WITH_HA_ENTITY_ID_11>"
+              default:
+                - service: switch.turn_off
+                  target:
+                    entity_id: "<REPLACE_WITH_HA_ENTITY_ID_12>"
+        - conditions:
+            - condition: trigger
+              id: radio_state
+          sequence:
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b3.text
+                payload: "{{ 'paused' if trigger.payload_json.paused | default(false) else trigger.payload_json.status | default('unknown') }}"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b4.text
+                payload: "{{ trigger.payload_json.title | default('') or trigger.payload_json.station | default('Radio Suite') }}"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b5.val
+                payload: >-
+                  {% set stations = {'radio357':0, 'antyradio':1, 'radiobielsko':2, 'nowyswiat':3, 'radionowyświat':3, 'tokfm':4, 'radiożak':5, 'radiozak':5, 'zak':5, 'eskarock':6} %}
+                  {{ stations.get(trigger.payload_json.station | default('radio357') | lower | replace(' ', ''), 0) }}
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b13.text
+                payload: "{{ trigger.payload_json.volume | default(0) }}%"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b14.val
+                payload: "{{ trigger.payload_json.volume | default(0) | int }}"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b16.val
+                payload: "{{ 1 if trigger.payload_json.muted | default(false) else 0 }}"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b16.bg_color10
+                payload: "#F2C500"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b7.bg_color
+                payload: "{{ '#F2C500' if (trigger.payload_json.status | default('unknown')) == 'playing' and not (trigger.payload_json.paused | default(false) | bool) else '#263247' }}"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b7.text_color
+                payload: "{{ '#1F2937' if (trigger.payload_json.status | default('unknown')) == 'playing' and not (trigger.payload_json.paused | default(false) | bool) else '#FFFFFF' }}"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b9.bg_color
+                payload: "{{ '#F2C500' if trigger.payload_json.paused | default(false) | bool else '#263247' }}"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b9.text_color
+                payload: "{{ '#1F2937' if trigger.payload_json.paused | default(false) | bool else '#FFFFFF' }}"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b11.bg_color
+                payload: "{{ '#F2C500' if (trigger.payload_json.status | default('unknown')) == 'stopped' else '#263247' }}"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b11.text_color
+                payload: "{{ '#1F2937' if (trigger.payload_json.status | default('unknown')) == 'stopped' else '#FFFFFF' }}"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b10.bg_color
+                payload: "#263247"
+                qos: 0
+                retain: false
+            - service: mqtt.publish
+              data:
+                topic: hasp/<PANEL_ID>/command/p3b10.text_color
+                payload: "#FFFFFF"
+                qos: 0
+                retain: false
+
